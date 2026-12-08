@@ -30,6 +30,15 @@ spec:
           memory: 96Mi
       service:
         type: ClusterIP
+      # Grafana keeps its users and service accounts in a SQLite file. On the
+      # chart's default emptyDir, the pod restart on 2026-12-01 wiped the
+      # public-telemetry service account, and the Worker got 401s for a week.
+      persistence:
+        enabled: true
+        type: pvc
+        storageClassName: local-path
+        accessModes: [ReadWriteOnce]
+        size: 1Gi
     # On single-node K3s the kubelet and the apiserver are the same process, so the
     # kubelet /metrics endpoint re-exposes the entire apiserver and etcd registry.
     # kube-prometheus-stack scrapes both targets, storing every apiserver histogram
