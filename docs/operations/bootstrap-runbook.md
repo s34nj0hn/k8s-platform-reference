@@ -1,6 +1,6 @@
 # Bootstrap runbook
 
-This runbook describes the v1 access path for the reference cluster: a single-node K3s cluster running inside a libvirt VM on Gaia.
+This runbook describes the v1 access path for the reference cluster: a single-node K3s cluster running inside a libvirt VM on Phoenix. It moved there from Gaia on 2026-12-08.
 
 ## Current target
 
@@ -13,17 +13,17 @@ This runbook describes the v1 access path for the reference cluster: a single-no
 | K3s API | `192.168.122.50:6443` |
 | Local API endpoint | `127.0.0.1:16443` |
 
-The local kubeconfig context is expected to reach the API through an SSH tunnel from the workstation to Gaia, then from Gaia to the VM on the libvirt network.
+The local kubeconfig context is expected to reach the API through an SSH tunnel from the workstation to Phoenix, then from Phoenix to the VM on the libvirt network.
 
 ## Open the local API tunnel
 
 Run this before using the local `k8s-platform-reference` kubeconfig context:
 
 ```sh
-ssh -fN -L 16443:192.168.122.50:6443 gaia
+ssh -fN -L 16443:192.168.122.50:6443 phoenix
 ```
 
-This maps `127.0.0.1:16443` on the workstation to `192.168.122.50:6443` through Gaia.
+This maps `127.0.0.1:16443` on the workstation to `192.168.122.50:6443` through Phoenix.
 
 ## Verify access
 

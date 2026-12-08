@@ -2,9 +2,9 @@
 
 This is a separate Kubernetes reference cluster, not a cleaned-up corner of older infrastructure.
 
-The v1 shape is small: a single-node K3s cluster inside the `k8s-reference-01` KVM/libvirt VM on Gaia, with Flux, a few platform controllers, one or two demo workloads, and public-safe telemetry. The cluster should have its own Kubernetes API, kubeconfig, Flux bootstrap, Grafana service account, and Cloudflare Worker path.
+The v1 shape is small: a single-node K3s cluster inside the `k8s-reference-01` KVM/libvirt VM on Phoenix, with Flux, a few platform controllers, one or two demo workloads, and public-safe telemetry. The cluster should have its own Kubernetes API, kubeconfig, Flux bootstrap, Grafana service account, and Cloudflare Worker path.
 
-Local administration reaches the API through an SSH tunnel from the workstation to Gaia, then to the VM on the libvirt network: `127.0.0.1:16443 -> gaia -> 192.168.122.50:6443`.
+Local administration reaches the API through an SSH tunnel from the workstation to Phoenix, then to the VM on the libvirt network: `127.0.0.1:16443 -> phoenix -> 192.168.122.50:6443`.
 
 It can share the same physical network and the same operating lessons as earlier systems. It should not share the same story. This cluster should be easy to review, rebuild, and explain.
 
