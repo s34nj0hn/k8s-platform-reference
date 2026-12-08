@@ -118,6 +118,12 @@ https://reference-grafana.s34nj0hn.dev/api/ds/query
 
 The Worker also accepts the existing `GRAFANA_URL` secret name as a migration fallback. The Worker strips incoming browser query parameters and uses fixed server-side queries only.
 
+### When the heartbeat returns 502
+
+The Worker returns `{"status":"error","code":502}` when Grafana rejects its query. Grafana logs `status=401 ... error="invalid API key"` for `/api/ds/query` when the token is gone. Grafana keeps service accounts in its SQLite database, which sits on a local-path volume since 2026-12-08. Before that it sat on an emptyDir, and the pod restart on 2026-12-01 wiped the account. The heartbeat then failed for a week.
+
+To issue a new token, create a `Viewer` service account named `public-telemetry` in Grafana (Administration > Users and access > Service accounts), add a token with no expiry, and replace `GRAFANA_TOKEN` with `wrangler secret put`. Then check that `https://api.s34nj0hn.dev/cluster/heartbeat` returns 200.
+
 ## Local validation
 
 ```bash
